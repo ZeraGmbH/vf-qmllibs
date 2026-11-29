@@ -11,7 +11,6 @@ target_link_libraries(
         ${QTX}::Qml
         anmlib
         zeracomponents
-        notificationmanager
         zerafa
         ZVKeyboardLayout
         timedate-qml-wrapper

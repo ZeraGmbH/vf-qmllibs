@@ -1,7 +1,0 @@
-<RCC>
-    <qresource prefix="/">
-        <file>qml/Notifications/qmldir</file>
-        <file>qml/Notifications/NotificationManager.qml</file>
-        <file>qml/Notifications/Notification.qml</file>
-    </qresource>
-</RCC>

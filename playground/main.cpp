@@ -1,5 +1,4 @@
 #include "advancednetworkmanager.h"
-#include "notificationmanager.h"
 #include "zeracomponents.h"
 #include "zvkeyboardlayout.h"
 #include "QQmlApplicationEngine"
@@ -23,7 +22,6 @@ int main(int argc, char *argv[])
     engine.load(QUrl(QLatin1String("qrc:/Main.qml")));
 
     AdvancedNetworkmanager::registerQml(engine);
-    NotificationManager::registerQml(engine);
     ZeraComponents::registerQml(engine);
 
     return app.exec();

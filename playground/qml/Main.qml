@@ -35,20 +35,6 @@ ApplicationWindow {
             }
         }
         CheckBox {
-            id: shownotifmanager
-            checked: false;
-            Layout.fillWidth: true;
-            text: "Load notifiManager"
-            onCheckStateChanged: {
-                if(checked){
-                    commonLoader.active=true;
-                    commonLoader.source = "NotifiManager.qml";
-                }else{
-                    commonLoader.active=false;
-                }
-            }
-        }
-        CheckBox {
             Layout.fillWidth: true;
             text: "Load VU"
             onCheckStateChanged: {
