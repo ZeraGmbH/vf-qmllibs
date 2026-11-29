@@ -17,8 +17,8 @@ Item {
     property color dividerColor: isDarkTheme ? "#484848" : "#DDDDDD" // -> not transparent
 
     // ZENUX customization
-    property var accentColor: isDarkTheme ? "#339966" : Qt.darker("#FFE082", 1.5)
-    property var accentColorMoreContrast: isDarkTheme ? "#FFE082" /*Material.Amber*/ : Qt.darker("#FFE082", 1.5)
+    property color accentColor: isDarkTheme ? "#339966" : Qt.darker("#FFE082", 1.5)
+    property color accentColorMoreContrast: isDarkTheme ? "#FFE082" /*Material.Amber*/ : Qt.darker("#FFE082", 1.5)
     property color tableHeaderColor: isDarkTheme ? "#003040" : "#E2E5E6" // -> not transparent
     property color toolbarColor: isDarkTheme ? "#206040" : "#18003040"
 }

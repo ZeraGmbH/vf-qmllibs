@@ -6,7 +6,7 @@ InputPanel {
     id: root
     // optional external customization:
     property bool showVirtualKeyboard: true
-    property var flickable
+    property ZvKeyboardFlickable flickable
     property var overlayAnimation
 
     anchors.left: parent.left

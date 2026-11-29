@@ -6,7 +6,7 @@ import QtQuick.Controls 2.0
 QtObject {
     id: base
     property int x: 0
-    property var window
+    property Item window
     property var listOfNotifications: []
     property var queue: []
     property int  maxOnScreen: 3

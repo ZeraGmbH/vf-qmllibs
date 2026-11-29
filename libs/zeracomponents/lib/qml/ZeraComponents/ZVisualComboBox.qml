@@ -10,7 +10,7 @@ import ZeraThemeConfig 1.0
 Rectangle {
     id: root
 
-    property var popupBorderItem: Overlay.overlay
+    property Item popupBorderItem: Overlay.overlay
     property bool popupKeepHorizontalSize: false
     //supports only arrays, but the property is kept to remain compatible with the ZComboBox, maybe it is possible to join both into one type that can handle both use cases?
     readonly property bool arrayMode: true

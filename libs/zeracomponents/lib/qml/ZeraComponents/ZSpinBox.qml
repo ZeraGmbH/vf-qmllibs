@@ -67,7 +67,7 @@ Item {
             tField.selectAll()
     }
 
-    property var tField: sBox.contentItem
+    property TextInput tField: sBox.contentItem
 
     // bit of a hack to check for IntValidator / DoubleValidator to detect a numeric field
     readonly property bool isNumeric: validator !== undefined && 'bottom' in sBox.validator && 'top' in sBox.validator
