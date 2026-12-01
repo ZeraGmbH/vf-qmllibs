@@ -146,7 +146,7 @@ bool FftBarChart::rightAxisEnabled() const
 
 QString FftBarChart::titleRightAxis() const
 {
-    return m_plot->axisTitle(QwtPlot::yLeft).text();
+    return m_plot->axisTitle(QwtPlot::yRight).text();
 }
 
 void FftBarChart::onExternValuesChanged()
