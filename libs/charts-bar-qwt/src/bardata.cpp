@@ -15,7 +15,6 @@ void BarData::addData(QColor t_color, const QString &t_title)
 {
     m_colors += t_color;
     m_titles += t_title;
-    itemChanged();
 }
 
 QwtColumnSymbol *BarData::specialSymbol(int sampleIndex, const QPointF &) const

@@ -405,6 +405,7 @@ void FftBarChart::updateBarsAndLegends()
             m_barDataLeft->addData(m_colorLeftAxis, QString::number(i/2));
             m_barDataLeft->addData(m_colorRightAxis, QString(" "));
         }
+        m_barDataLeft->itemChanged(); // Do we need this?
 
         for(int i=0; i<tmpLeftBarCount-1; i+=2) {
             QVector2D tmpVectorA, tmpVectorB;
