@@ -319,7 +319,6 @@ void HpwBarChart::updateBarsAndLegends()
             m_barDataLeft->addData(m_colorLeftAxis, QString(" "));
             m_barDataLeft->addData(m_colorLeftAxis, QString(" "));
         }
-        m_barDataLeft->itemChanged(); // Do we need this?
 
         for(int sampleCount = 0; sampleCount < tmpLeftBarCount/3; ++sampleCount) {
             tmpSamples.append(m_pValues.at(sampleCount));
