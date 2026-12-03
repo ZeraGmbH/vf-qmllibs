@@ -328,7 +328,7 @@ void HpwBarChart::updateBarsAndLegends()
 
         if(m_legendEnabled)
             m_plot->insertLegend(new QwtLegend()); //cleaned up by the plot
-        labelsChanged(m_barDataLeft->getTitles());
+        emit labelsChanged(m_barDataLeft->getTitles());
     }
     m_barDataLeft->setSamples(tmpSamples);
 }
