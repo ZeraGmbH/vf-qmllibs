@@ -14,10 +14,10 @@ SacVuDefaults {
         readonly property real overshootColor1StartPos: softOvershoot ? 0.2 : 0
         Rectangle { // (soft: nominal color (green) ->) vuOvershootColor1 (yellow) -> vuOvershootColor2 (red)
             id: vuOvershootRect
-            x: !mirror && horizontal ? parent.width * relOvershootPos : 0
-            width: parent.width * (horizontal ? 1-relOvershootPos : 1)
-            y: !mirror || horizontal ? 0 : parent.height - height
-            height: parent.height * (horizontal ? 1 : 1-relOvershootPos)
+            x: !mirror && horizontal ? vu.width * relOvershootPos : 0
+            width: vu.width * (horizontal ? 1-relOvershootPos : 1)
+            y: !mirror || horizontal ? 0 : vu.height - height
+            height: vu.height * (horizontal ? 1 : 1-relOvershootPos)
             gradient: Gradient {
                 orientation: horizontal ? Gradient.Horizontal : Gradient.Vertical
                 GradientStop { position: xor(horizontal, mirror) ? 1 : 0; color: vuOvershootColor2 }
@@ -29,20 +29,20 @@ SacVuDefaults {
         Rectangle {
             id: vuNominalRect
             color: vuNominalColor
-            x: !mirror || !horizontal ? 0 : parent.width * (1-relOvershootPos)
-            y: !mirror || horizontal ? parent.height-height : 0
-            width: parent.width * (horizontal ? relOvershootPos : 1)
-            height: parent.height * (horizontal ? 1 : relOvershootPos)
+            x: !mirror || !horizontal ? 0 : vu.width * (1-relOvershootPos)
+            y: !mirror || horizontal ? vu.height-height : 0
+            width: vu.width * (horizontal ? relOvershootPos : 1)
+            height: vu.height * (horizontal ? 1 : relOvershootPos)
         }
         Rectangle {
             id: hidingColorsRect
             color: vuBackColor
-            x: horizontal && !mirror ? parent.width * (1-relativeLength) : 0
-            y: !mirror || horizontal ? 0 : parent.height * (1-relativeLength)
+            x: horizontal && !mirror ? vu.width * (1-relativeLength) : 0
+            y: !mirror || horizontal ? 0 : vu.height * (1-relativeLength)
             readonly property real relativeLength: (1 - actual / (overshootFactor * nominal))
 
-            width: horizontal ? parent.width * relativeLength : parent.width
-            height: parent.height * (horizontal ? 1 : relativeLength)
+            width: horizontal ? vu.width * relativeLength : vu.width
+            height: vu.height * (horizontal ? 1 : relativeLength)
         }
         SacVuIndicator {
             id: overshootStartIndicator
