@@ -214,9 +214,8 @@ Pane {
             deviceNames_: deviceNames
             stored_: stored
             ipv4_: ipv4
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.leftMargin: parent.width/30
+            x: list.width/30
+            width: list.width - x
             height: list.height / 15
             // Action handlers
             onEdit: (path) => {
