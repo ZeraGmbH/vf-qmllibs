@@ -11,6 +11,7 @@ public:
     QString getPath() const;
     QString getDevice() const;
     NetworkManager::Device::Type getType() const;
+    QString getTypeName() const; // ETHERNET / WIFI
     bool updateConnection();
 
     const QString getIpV4() const;

@@ -21,6 +21,18 @@ NetworkManager::Device::Type ConnectionInfo::getType() const
     return m_type;
 }
 
+QString ConnectionInfo::getTypeName() const
+{
+    switch (m_type) {
+    case NetworkManager::Device::Ethernet:
+        return "ETHERNET";
+    case NetworkManager::Device::Wifi:
+        return "WIFI";
+    default:
+        return "unknown";
+    }
+}
+
 bool ConnectionInfo::updateConnection()
 {
     bool modified = false;

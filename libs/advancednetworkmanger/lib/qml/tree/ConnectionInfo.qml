@@ -28,7 +28,7 @@ Pane {
         delegate: Grid {
             columns: 2
             Label {
-                text: device
+                text: Z.tr(typeName) + " (" + device + ")"
                 font.bold: true
                 font.underline: true
                 anchors.bottomMargin: 3

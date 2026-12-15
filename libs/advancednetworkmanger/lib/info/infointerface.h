@@ -16,7 +16,8 @@ public:
         ipv6Role,
         subnetmaskRole,
         deviceRole,
-        typeRole // int - see NetworkManager::Device::Type in networkmanager-qt5/device.h
+        typeRole, // int - see NetworkManager::Device::Type in networkmanager-qt5/device.h
+        typeNameRole
     };
 
     InfoInterface();

@@ -21,6 +21,7 @@ QHash<int, QByteArray> InfoInterface::roleNames() const
     roles[subnetmaskRole] = "subnetmask";
     roles[deviceRole] = "device";
     roles[typeRole] = "type";
+    roles[typeNameRole] = "typeName";
     return roles;
 }
 
@@ -45,6 +46,8 @@ QVariant InfoInterface::data(const QModelIndex &index, int role) const
             return entry->getDevice();
         case typeRole:
             return int(entry->getType());
+        case typeNameRole:
+            return entry->getTypeName();
         }
     }
     return QVariant();
