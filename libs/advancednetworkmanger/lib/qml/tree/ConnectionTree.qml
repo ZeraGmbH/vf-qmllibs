@@ -14,19 +14,19 @@ Pane {
     id: rootItm
     padding: 0
 
-    ConnectionTreeInterface{
-        id: backend;
+    ConnectionTreeInterface {
+        id: backend
         onAuthFailed: {
             smartConnectLoader.ssid = name;
             smartConnectLoader.device = device;
             smartConnectLoader.path = path;
-            smartConnectLoader.active=false;
-            smartConnectLoader.newCon=false;
+            smartConnectLoader.active = false;
+            smartConnectLoader.newCon = false;
             smartConnectLoader.active=true;
         }
     }
     // Ethernet settings component - ethLoader is consumer
-    Component{
+    Component {
         id: ethtab
         EthernetSettings{
             anchors.fill: parent
@@ -41,7 +41,7 @@ Pane {
         }
     }
     // Wifi settings component - wifiLoader is consumer
-    Component{
+    Component {
         id: wifitab
         WifiSettings {
             anchors.fill: parent
@@ -56,7 +56,7 @@ Pane {
         }
     }
     // Connection info component - infoLoader is consumer
-    Component{
+    Component {
         id: infotab
         ConnectionInfo {
             visible: true
@@ -97,7 +97,7 @@ Pane {
         }
     }
     // Wifi settings tab loader
-    Loader{
+    Loader {
         id: wifiLoader
         anchors.fill: parent
         anchors.margins: 0
@@ -121,7 +121,7 @@ Pane {
         }
     }
     // Info tab loader
-    Loader{
+    Loader {
         id: infoLoader
         anchors.top: parent.top
         anchors.bottom: addbutton.top
@@ -149,7 +149,7 @@ Pane {
         property bool newCon: true
         property Item rowObject: null
         onLoaded: {
-            item.init(ssid,device,path,newCon,rowObject)
+            item.init(ssid, device, path, newCon, rowObject)
         }
     }
     // Section heading component (Ethernet/Wifi/Hotspot...) see ListView
@@ -161,7 +161,7 @@ Pane {
             width: list.width
             height: rootItm.height/15
             anchors.margins: 0
-            RowLayout{
+            RowLayout {
                 anchors.fill: parent
                 anchors.margins: 0
                 Layout.margins: 0
@@ -198,7 +198,7 @@ Pane {
         clip: true
         spacing: parent.height /50
 
-        model: SortFilterProxyModel{
+        model: SortFilterProxyModel {
             sourceModel: backend.dataList
             sorters: StringSorter { roleName: "groupe" }
         }

@@ -23,17 +23,18 @@ Dialog {
     property ConnectionRowAdvanced rowObject
     closePolicy: Popup.NoAutoClose
 
-    function init(ssid, device,path,newCon,rowObject) {
-        rootItm.newCon=newCon;
-        rootItm.rowObject=rowObject;
-        if(newCon){
+    function init(ssid, device, path, newCon, rowObject) {
+        rootItm.newCon = newCon;
+        rootItm.rowObject = rowObject;
+        if(newCon) {
             backend.create();
             rootItm.device = device;
             rootItm.path = path;
             backend.conName = ssid;
             backend.ssid = ssid;
             backend.mode = "CLIENT";
-        }else{
+        }
+        else {
             rootItm.path = path;
             backend.load(rootItm.path)
             pw.text = backend.password
@@ -42,11 +43,8 @@ Dialog {
             backend.ssid = ssid;
             backend.mode = "CLIENT";
         }
-
     }
-    WirelessConnectionSettingsInterface{
-        id: backend
-    }
+    WirelessConnectionSettingsInterface { id: backend }
     Column {
         anchors.fill: parent
         RowLayout{
@@ -69,16 +67,13 @@ Dialog {
                         return Material.Green;
                     }
                 }
-                //focus: true
                 Keys.onEscapePressed: {
                     focus = false;
                 }
-
                 Keys.onReturnPressed: {
-                    backend.password=text;
+                    backend.password = text;
                     rootItm.accept();
                 }
-
                 onEditingFinished: {
                     backend.password=text;
                 }
@@ -90,13 +85,7 @@ Dialog {
         RowLayout {
             id: devInput
             width: parent.width
-            visible: {
-                if(backend.devices.length>1){
-                    return true;
-                }
-                return false;
-            }
-
+            visible: backend.devices.length > 1
             Label {
                 id: devLabel
                 text: Z.tr("Device:")
@@ -114,11 +103,9 @@ Dialog {
     onAccepted: {
         backend.saveAndActivate(rootItm.device,rootItm.path);
     }
-
     onRejected: {
         backend.discard();
         rowObject.cancelConnect();
     }
-
     standardButtons: Dialog.Ok | Dialog.Cancel
 }
