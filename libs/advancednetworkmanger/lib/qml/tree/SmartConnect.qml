@@ -24,27 +24,22 @@ Dialog {
     closePolicy: Popup.NoAutoClose
 
     function init(ssid, device, path, newCon, rowObject) {
-        rootItm.newCon = newCon;
-        rootItm.rowObject = rowObject;
-        if(newCon) {
-            backend.create();
-            rootItm.device = device;
-            rootItm.path = path;
-            backend.conName = ssid;
-            backend.ssid = ssid;
-            backend.mode = "CLIENT";
-        }
+        rootItm.newCon = newCon
+        rootItm.rowObject = rowObject
+        rootItm.path = path
+        rootItm.device = device
+        if(newCon)
+            backend.create()
         else {
-            rootItm.path = path;
-            backend.load(rootItm.path)
+            backend.load(path)
             pw.text = backend.password
-            rootItm.device = device;
-            backend.conName = ssid;
-            backend.ssid = ssid;
-            backend.mode = "CLIENT";
         }
+        backend.conName = ssid
+        backend.ssid = ssid
+        backend.mode = "CLIENT"
     }
     WirelessConnectionSettingsInterface { id: backend }
+    onOpened: pw.forceActiveFocus()
     Column {
         anchors.fill: parent
         RowLayout{
@@ -61,11 +56,9 @@ Dialog {
                 validator: RegularExpressionValidator{ regularExpression: /.{8,}/}
                 horizontalAlignment: Text.AlignRight
                 Material.accent: {
-                    if(!acceptableInput) {
+                    if(!acceptableInput)
                         return Material.Red;
-                    } else {
-                        return Material.Green;
-                    }
+                    return Material.Green;
                 }
                 Keys.onEscapePressed: {
                     focus = false;
@@ -75,12 +68,10 @@ Dialog {
                     rootItm.accept();
                 }
                 onEditingFinished: {
-                    backend.password=text;
+                    backend.password = text;
                 }
             }
-            PasswordPreviewButton {
-                id: pwvisible
-            }
+            PasswordPreviewButton { id: pwvisible }
         }
         RowLayout {
             id: devInput
@@ -95,13 +86,13 @@ Dialog {
                 Layout.fillWidth: true
                 model: backend.devices;
                 onCurrentIndexChanged: {
-                    rootItm.device=backend.getDevicePath(model[currentIndex]);
+                    rootItm.device = backend.getDevicePath(model[currentIndex]);
                 }
             }
         }
     }
     onAccepted: {
-        backend.saveAndActivate(rootItm.device,rootItm.path);
+        backend.saveAndActivate(rootItm.device, rootItm.path);
     }
     onRejected: {
         backend.discard();
