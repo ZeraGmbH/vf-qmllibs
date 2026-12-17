@@ -22,7 +22,7 @@ Pane {
             smartConnectLoader.path = path;
             smartConnectLoader.active = false;
             smartConnectLoader.newCon = false;
-            smartConnectLoader.active=true;
+            smartConnectLoader.active = true;
         }
     }
     // Ethernet settings component - ethLoader is consumer
@@ -34,9 +34,8 @@ Pane {
             visible: true
             z: 10
             onVisibleChanged: {
-                if(!visible){
+                if(!visible)
                     ethLoader.active = false;
-                }
             }
         }
     }
@@ -49,9 +48,8 @@ Pane {
             visible: true
             z: 10
             onVisibleChanged: {
-                if(!visible) {
+                if(!visible)
                     wifiLoader.active = false;
-                }
             }
         }
     }
@@ -70,9 +68,8 @@ Pane {
             width: parent.width
             visible: true
             onVisibleChanged: {
-                if(!visible){
+                if(!visible)
                     smartConnectLoader.active = false;
-                }
             }
         }
     }
@@ -219,15 +216,12 @@ Pane {
             height: list.height / 15
             // Action handlers
             onEdit: (path) => {
-                if(groupe_ == "ETHERNET") {
+                if(groupe_ == "ETHERNET")
                     ethLoader.load(path)
-                }
-                else if(groupe_ === "WIFI") {
+                else if(groupe_ === "WIFI")
                     wifiLoader.load(path, false)
-                }
-                else if(groupe_ === "HOTSPOT"){
+                else if(groupe_ === "HOTSPOT")
                     wifiLoader.load(path, true)
-                }
             }
             onRemove: (path) => {
                 backend.removeConnection(path)
@@ -238,8 +232,8 @@ Pane {
                     smartConnectLoader.ssid = name_
                     smartConnectLoader.device = device
                     smartConnectLoader.path = path
-                    smartConnectLoader.newCon=true
-                    smartConnectLoader.active=true
+                    smartConnectLoader.newCon = true
+                    smartConnectLoader.active = true
                 }
                 else if(device !== "")
                     backend.connect(path, device)
@@ -258,9 +252,8 @@ Pane {
             id: scroller
             active: true
             onActiveChanged: {
-                if(active !== true) {
+                if(active !== true)
                     active = true;
-                }
             }
         }
     }
