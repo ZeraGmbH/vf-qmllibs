@@ -9,7 +9,7 @@ import ZeraFa 1.0
 
 Dialog {
     id: rootItm
-    title: Z.tr("Wifi password: ")+backend.ssid
+    title: Z.tr("Wifi password") + ": " + backend.ssid
     Binding {
         target: header
         property: 'font.pixelSize'
