@@ -5,18 +5,12 @@ SacVuDefaults {
     readonly property real relOvershootPos: 1 / overshootFactor
     function xor(a, b) { return a !== b }
 
-    // The VU is drawn directly in a single render pass instead of via an
-    // OpacityMask. The mask forced the whole source and mask to be rendered
-    // into framebuffer objects on every live `actual` update, which is very
-    // expensive when every GL call is forwarded over a websocket (WebGL).
-    //
-    // Instead each layer is decomposed into a plain middle rectangle plus
+    // Each layer is decomposed into a plain middle rectangle plus
     // stadium-shaped end caps (diameter = 2 * radius). Cap pieces are drawn
     // as full-diameter stadiums inside a `clip: true` container spanning only
     // the part of the cap the layer actually covers, so the rounded outline
-    // stays exact without a mask. All intervals below are given in "axis
-    // coordinates": 0 at the start end (the end the value grows from),
-    // axisLen at the end.
+    // stays exact. All intervals below are given in "axis coordinates": 0 at
+    // the start end (the end the value grows from), axisLen at the end.
     Item {
         id: vu
         anchors.fill: parent
