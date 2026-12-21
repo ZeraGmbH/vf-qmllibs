@@ -157,49 +157,6 @@ SacVuDefaults {
             y: vu.pieceY(Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen))
             width: vu.pieceW(Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen))
             height: vu.pieceH(Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen))
-            // Drawn 6x: repeated painting decays the antialiased
-            // edge's blend with the layer below (the old OpacityMask
-            // achieved the same by masking after compositing).
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuNominalColor
-            }
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuNominalColor
-            }
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuNominalColor
-            }
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuNominalColor
-            }
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuNominalColor
-            }
             Rectangle {
                 x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
                 y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.nominalFrom, vu.axisLen - vu.endDiameter), Math.min(vu.nominalTo, vu.axisLen), vu.endDiameter)
