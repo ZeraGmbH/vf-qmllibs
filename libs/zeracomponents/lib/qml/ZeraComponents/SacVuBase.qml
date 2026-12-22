@@ -225,5 +225,16 @@ SacVuDefaults {
             relIndicatorLen: root.relIndicatorLen
             relIndicatorWidth: root.relIndicatorWidth
         }
+        SacVuIndicator2 {
+            id: overshootStartIndicatorDark
+            color: vuBackColor
+            visible: overshootFactor > 1.0 && actual/nominal > 1.01
+
+            horizontal: root.horizontal
+            mirror: root.mirror
+            relPosInVu: root.relOvershootPos
+            relIndicatorLen: root.relEdgeIndicatorLen
+            relIndicatorWidth: root.relIndicatorWidth
+        }
     }
 }

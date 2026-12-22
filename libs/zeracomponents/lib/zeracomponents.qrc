@@ -5,6 +5,7 @@
         <file>qml/ZeraComponents/SacVuBase.qml</file>
         <file>qml/ZeraComponents/SacVuDefaults.qml</file>
         <file>qml/ZeraComponents/SacVuIndicator.qml</file>
+        <file>qml/ZeraComponents/SacVuIndicator2.qml</file>
         <file>qml/ZeraComponents/SacVuSigned.qml</file>
         <file>qml/ZeraComponents/SacVuUnsigned.qml</file>
         <file>qml/ZeraComponents/TimezoneComboRow.qml</file>

@@ -11,6 +11,7 @@ Item {
 
     property real relIndicatorLen: 0.95
     property real relIndicatorWidth: 0.02
+    property real relEdgeIndicatorLen: 0.1
     property real vuStartRadius: 0//vuEndRadius * 0.2
     property real vuEndRadius: horizontal ? height/2 : width/2
 
