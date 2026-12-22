@@ -187,62 +187,30 @@ SacVuDefaults {
             }
         }
         Item { // end cap
+            id: endCap
             visible: vu.endDiameter > 0 && vu.hidingFrom < vu.axisLen
             clip: true
             x: vu.pieceX(Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen)
             y: vu.pieceY(Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen)
             width: vu.pieceW(Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen)
             height: vu.pieceH(Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen)
-            // Drawn 6x: repeated painting decays the antialiased
-            // edge's blend with the layer below (the old OpacityMask
-            // achieved the same by masking after compositing).
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuBackColor
-            }
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuBackColor
-            }
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuBackColor
-            }
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuBackColor
-            }
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuBackColor
-            }
-            Rectangle {
-                x: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                y: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
-                width: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
-                height: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
-                radius: vuEndRadius
-                color: vuBackColor
+            readonly property real rectX: vu.relX(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
+            readonly property real rectY: vu.relY(vu.axisLen - vu.endDiameter, Math.max(vu.hidingFrom, vu.axisLen - vu.endDiameter), vu.axisLen, vu.endDiameter)
+            readonly property real rectWidth: vu.pieceW(vu.axisLen - vu.endDiameter, vu.axisLen)
+            readonly property real rectHeight: vu.pieceH(vu.axisLen - vu.endDiameter, vu.axisLen)
+            Repeater {
+                // repeated painting decays the antialiased
+                // edge's blend with the layer below (the old OpacityMask
+                // achieved the same by masking after compositing).
+                model: 6
+                Rectangle {
+                    x: endCap.rectX
+                    y: endCap.rectY
+                    width: endCap.rectWidth
+                    height: endCap.rectHeight
+                    radius: vuEndRadius
+                    color: vuBackColor
+                }
             }
         }
 
