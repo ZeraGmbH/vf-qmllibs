@@ -27,12 +27,12 @@
 **
 ****************************************************************************/
 
-import QtQuick 2.0
-import QtQuick.Layouts 1.0
-import QtQuick.VirtualKeyboard 2.1
-import QtQuick.VirtualKeyboard.Plugins 2.3
-import QtQuick.VirtualKeyboard.Styles 2.2
-import QtQuick.VirtualKeyboard.Settings 2.2
+import QtQuick 2.14
+import QtQuick.Layouts 1.14
+import QtQuick.VirtualKeyboard 2.14
+import QtQuick.VirtualKeyboard.Plugins 2.14
+import QtQuick.VirtualKeyboard.Styles 2.14
+import QtQuick.VirtualKeyboard.Settings 2.14
 import "../../" as ZVKEYB
 
 KeyboardLayout {
