@@ -5,7 +5,6 @@ import QtQuick.Controls.Material 2.14
 import ZeraTranslation 1.0
 import anmsettings 1.0
 import "../components"
-import ZeraFa 1.0
 
 Dialog {
     id: rootItm

@@ -4,8 +4,6 @@ import QtQml.Models 2.14
 import QtQuick.Layouts 1.14
 import QtQuick.VirtualKeyboard.Settings 2.14
 import anmsettings 1.0
-import ZeraFa 1.0
-import ZeraLocale 1.0
 import ZeraComponents 1.0
 import ZeraComponentsConfig 1.0
 import ZeraTranslation 1.0

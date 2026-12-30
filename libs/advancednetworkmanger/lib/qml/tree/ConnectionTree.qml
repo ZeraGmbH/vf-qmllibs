@@ -1,9 +1,8 @@
 import QtQuick 2.14
 import QtQuick.Controls 2.14
+import QtQuick.Controls.Material 2.14
+import QtQuick.Layouts 1.14
 import SortFilterProxyModel 0.2
-import QtQuick.Controls 2.0
-import QtQuick.Controls.Material 2.0
-import QtQuick.Layouts 1.12
 import ZeraFa 1.0
 import anmsettings 1.0
 import ZeraTranslation 1.0

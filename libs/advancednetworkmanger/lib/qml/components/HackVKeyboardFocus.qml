@@ -1,5 +1,5 @@
 import QtQuick 2.14
-import QtQuick.VirtualKeyboard.Settings 2.2
+import QtQuick.VirtualKeyboard.Settings 2.14
 import ZeraLocale 1.0
 
 Item {
