@@ -1,6 +1,4 @@
 import QtQuick 2.14
-import QtQuick.Layouts 1.14
-import QtQuick.Controls 2.14
 import ZeraTranslation 1.0
 import QmlFileIO 1.0
 import ZeraComponents 1.0

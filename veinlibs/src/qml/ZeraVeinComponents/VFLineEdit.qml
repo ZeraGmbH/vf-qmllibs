@@ -1,5 +1,4 @@
 import QtQuick 2.14
-import QtQuick.Controls 2.14
 import ZeraComponents 1.0
 
 ZLineEdit {
