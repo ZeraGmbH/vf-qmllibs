@@ -1,2 +1,2 @@
-module ZeraComponents
+module anmsettings
 NetworkManager 1.0 NetworkManager.qml
