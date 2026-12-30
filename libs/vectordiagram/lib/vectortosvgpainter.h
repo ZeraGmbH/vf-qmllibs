@@ -12,7 +12,6 @@ class VectorToSvgPainter
 public:
     VectorToSvgPainter(int width, int height,
                        const QString &title = "", const QString &description = "");
-    void paintToFile(const QString &fileName, AbstractVectorPainter* abstractPainter);
     QByteArray paintByteArray(AbstractVectorPainter *abstractPainter);
 private:
     const int m_width;
