@@ -1,11 +1,9 @@
 import QtQuick 2.14
 import QtQuick.Controls 2.14
 import QtQuick.Layouts 1.14
-import ZeraLocale 1.0
 import ZeraTranslation 1.0
 import ZeraTranslationBackend 1.0
 import Timedate 1.0
-import ZeraFa 1.0
 
 Popup {
     id: timeSetterPopup

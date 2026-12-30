@@ -1,5 +1,5 @@
 import QtQuick 2.14
-import QtQuick.Controls 2.12
+import QtQuick.Controls 2.14
 
 // This is an interim cheap charly so we have something. Hope we'll find time
 // for a more fancy animation

@@ -1,6 +1,5 @@
-import QtQuick 2.12
-import QtQuick.Controls 2.5
-import QtQuick.Layouts 1.12
+import QtQuick 2.14
+import QtQuick.Controls 2.14
 import ZeraComponentsConfig 1.0
 import QmlHelpers 1.0
 import ZeraLocale 1.0
