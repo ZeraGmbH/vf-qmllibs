@@ -1,5 +1,5 @@
-import QtQuick 2.0
-import QtQml 2.12
+import QtQuick 2.14
+import QtQml 2.14
 
 Timer {
     id: alNumTextTimer
